@@ -13,7 +13,6 @@ import {
 import {tmpdir} from 'node:os';
 import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-
 import {build} from '@diplodoc/infra/esbuild';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
