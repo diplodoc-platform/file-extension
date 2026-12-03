@@ -19,7 +19,8 @@ const plugin = {
     ...common,
     entryPoints: ['src/plugin/index.ts'],
     outfile: outDir + '/plugin/index.js',
-    platform: 'node',
+    platform: 'browser',
+    format: 'esm',
     packages: 'external',
 };
 
