@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {
@@ -12,6 +13,7 @@ import {
 import {tmpdir} from 'node:os';
 import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {build} from '@diplodoc/infra/esbuild';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const evidenceRoot = resolve(process.env.FILE_PACKAGE_EVIDENCE_DIR || tmpdir());
@@ -154,6 +156,27 @@ try {
             join(evidence, `${version}-reexport.d.${ext}`),
         );
     }
+    const browser = await build({
+        stdin: {
+            contents: `export {default as MarkdownIt} from 'markdown-it';
+export {transform} from '@diplodoc/file-extension';`,
+            resolveDir: dir,
+        },
+        bundle: true,
+        platform: 'browser',
+        format: 'esm',
+        metafile: true,
+        write: false,
+    });
+    const parserEntries = Object.values(browser.metafile.inputs).flatMap(({imports}) =>
+        imports.filter(({original}) => original === 'markdown-it').map(({path}) => path),
+    );
+    const uniqueEntries = [...new Set(parserEntries)];
+    assert.equal(
+        uniqueEntries.length,
+        1,
+        `Expected one browser entry for markdown-it, got ${JSON.stringify(uniqueEntries)}`,
+    );
     run(process.execPath, ['runtime.cjs'], dir, `${version}-runtime`);
     run(
         process.execPath,
