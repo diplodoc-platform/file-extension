@@ -171,7 +171,12 @@ export {transform} from '@diplodoc/file-extension';`,
     const parserEntries = Object.values(browser.metafile.inputs).flatMap(({imports}) =>
         imports.filter(({original}) => original === 'markdown-it').map(({path}) => path),
     );
-    assert.equal(new Set(parserEntries).size, 1, 'Expected one browser entry for markdown-it');
+    const uniqueEntries = [...new Set(parserEntries)];
+    assert.equal(
+        uniqueEntries.length,
+        1,
+        `Expected one browser entry for markdown-it, got ${JSON.stringify(uniqueEntries)}`,
+    );
     run(process.execPath, ['runtime.cjs'], dir, `${version}-runtime`);
     run(
         process.execPath,
