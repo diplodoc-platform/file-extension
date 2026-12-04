@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/diplodoc-platform/file-extension/compare/v1.0.0...v1.0.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* avoid bundling markdown-it twice in browser apps ([#61](https://github.com/diplodoc-platform/file-extension/issues/61)) ([679a6ef](https://github.com/diplodoc-platform/file-extension/commit/679a6ef4db3b096c297ab52e1b004c1492f93a9b))
+
 ## [1.0.0](https://github.com/diplodoc-platform/file-extension/compare/v0.2.8...v1.0.0) (2026-11-26)
 
 
