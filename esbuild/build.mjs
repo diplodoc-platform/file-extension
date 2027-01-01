@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import {copyFile} from 'node:fs/promises';
 import {build, sassPlugin} from '@diplodoc/infra/esbuild';
 
 import tsConfig from '../tsconfig.json' with {type: 'json'};
@@ -43,6 +44,5 @@ const runtime = {
     plugins: [sassPlugin()],
 };
 
-build(plugin);
-build(pluginNode);
-build(runtime);
+await Promise.all([build(plugin), build(pluginNode), build(runtime)]);
+await copyFile('src/runtime/styles/file.scss', `${outDir}/runtime/styles.scss`);

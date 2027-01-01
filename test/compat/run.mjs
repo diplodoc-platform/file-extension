@@ -10,6 +10,7 @@ import {
     rmSync,
     writeFileSync,
 } from 'node:fs';
+import {createRequire} from 'node:module';
 import {tmpdir} from 'node:os';
 import {dirname, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -102,6 +103,18 @@ try {
         )
     )
         throw new Error('Installed bytes mismatch');
+    const resolveFromHost = createRequire(join(dir, 'package.json')).resolve;
+    const styles = '@diplodoc/file-extension/runtime/styles';
+    assert.equal(resolveFromHost(styles), resolveFromHost(`${styles}.css`));
+    assert.deepEqual(
+        readFileSync(resolveFromHost(`${styles}.scss`)),
+        readFileSync(join(root, 'src/runtime/styles/file.scss')),
+    );
+    assert.match(
+        readFileSync(resolveFromHost(styles), 'utf8'),
+        /var\(--yfm-file-icon-color,\s*var\(--yfm-color-file-icon,\s*var\(--yfm-color-text,/,
+    );
+
     const config = {
         compilerOptions: {
             target: 'ES2022',
