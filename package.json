@@ -19,7 +19,8 @@
       "default": "./build/runtime/index.js"
     },
     "./runtime/styles": "./build/runtime/index.css",
-    "./runtime/styles.css": "./build/runtime/index.css"
+    "./runtime/styles.css": "./build/runtime/index.css",
+    "./runtime/styles.scss": "./build/runtime/styles.scss"
   },
   "homepage": "https://diplodoc.com/",
   "repository": {
